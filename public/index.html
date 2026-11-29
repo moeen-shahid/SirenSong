@@ -169,6 +169,55 @@ body[data-variant="drowsy"] .av,body[data-variant="drowsy"] #tutorAv{filter:hue-
 #rushCv{display:block;width:100%;aspect-ratio:720/330;border:1.5px solid var(--ink);border-radius:6px;background:var(--water);cursor:crosshair;touch-action:manipulation}
 #hydroSpec{display:block;width:100%;height:150px;border:1px solid var(--line);border-radius:4px;background:var(--spec-0)}
 #btnHydroPlay[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+
+/* listen together */
+.block.together{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 22px;border-width:2.5px}
+.together>header,.together>.tg-wide{grid-column:1/-1}
+.together>header{display:flex;flex-direction:column;gap:6px}
+.together>header p{color:var(--ink-2);max-width:80ch}
+.tg-steps{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:700}
+.tg-steps li{display:inline-flex;align-items:center;gap:7px}
+.tg-steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--magenta);color:var(--on-magenta);font-size:13px}
+.tg-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tg-join{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tg-you{font-size:14px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tg-you b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1}
+.tg-status{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;margin:0}
+.tg-status .dot{margin-top:6px}
+.tg-status[data-state="error"]{color:var(--bad);font-weight:700}
+#tgSpec{display:block;width:100%;height:92px;border:1px solid var(--line);border-radius:4px;background:var(--spec-0)}
+.tg-now{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px}
+.tg-now>span{color:var(--ink-2)}
+.tg-flag{border:1.5px solid var(--ink);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.tg-big{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;padding:16px 24px;border-radius:999px;border:0;background:var(--magenta);color:var(--on-magenta);cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--magenta) 55%,var(--ink));width:100%}
+.tg-big:hover{background:color-mix(in srgb,var(--magenta) 88%,var(--ink))}
+.tg-big:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--magenta) 55%,var(--ink))}
+.tg-big:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.tg-species{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.tg-species .seg button{padding:4px 11px;font-size:13px;color:var(--ink)}
+.tg-species .seg button[aria-pressed="true"]{color:var(--panel)}
+.tg-msg{font-size:13px;color:var(--ink-2);min-height:1.5em}
+.tg-msg[data-bad="1"]{color:var(--bad);font-weight:700}
+.tg-alerts{display:flex;flex-direction:column;gap:8px}
+.tg-alert{border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--panel));border-radius:8px;padding:9px 12px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.tg-alert .tg-bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.tg-alert .tg-bar i{display:block;height:100%;background:var(--warn);transition:width .45s linear}
+.tg-alert[data-kind="confirmed"]{border:2.5px solid var(--magenta);background:color-mix(in srgb,var(--magenta) 11%,var(--panel));padding:12px 14px;animation:tgpop .6s ease-out}
+.tg-alert[data-kind="confirmed"] h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;color:var(--magenta)}
+.tg-alert[data-kind="offline"]{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--panel))}
+.tg-alert small{color:var(--ink-2);font-size:12.5px}
+@keyframes tgpop{0%{transform:scale(.96);opacity:.3}60%{transform:scale(1.015)}100%{transform:scale(1);opacity:1}}
+.tg-box{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tg-box h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tg-count{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.tg-people{display:flex;flex-wrap:wrap;gap:6px}
+.tg-person{border:1.5px solid var(--line);border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700}
+.tg-person[data-me="1"]{border-color:var(--magenta);color:var(--magenta)}
+.tg-sub{font-size:12.5px;color:var(--ink-2)}
+.tg-log td{white-space:normal;vertical-align:top}
+.tg-log tr[data-new="1"] td{background:color-mix(in srgb,var(--magenta) 9%,transparent)}
+.tg-empty{color:var(--ink-2);font-size:13.5px;padding:6px 0}
+@media (prefers-reduced-motion:reduce){.tg-alert[data-kind="confirmed"]{animation:none}.tg-alert .tg-bar i{transition:none}}
 .flagrow{background:color-mix(in srgb,var(--magenta) 9%,transparent)}
 
 /* avatar motion */
@@ -256,7 +305,7 @@ td.r,th.r{text-align:right}
   .stage{grid-template-columns:minmax(0,1fr)}
   .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
   .ask,.desk{grid-column:1/-1}
-  .ops,.room,.about{grid-template-columns:minmax(0,1fr)}
+  .ops,.room,.about,.block.together{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:560px){
   .wrap{padding:12px 16px 40px}
@@ -281,6 +330,7 @@ td.r,th.r{text-align:right}
     <div class="controls">
       <label class="pick" for="region">Waters <select id="region"></select></label>
       <button class="btn" id="btnDemo" type="button">Run guided demo</button>
+      <button class="btn" id="btnTogether" type="button" hidden>Listen together</button>
       <button class="btn primary" id="btnForecast" type="button" hidden>Fast-forward 45 min</button>
       <button class="btn primary" id="btnStage" type="button" hidden>Stage a close call</button>
       <button class="btn" id="btnPause" type="button" hidden>Pause</button>
@@ -344,6 +394,40 @@ td.r,th.r{text-align:right}
     <canvas id="rushCv" role="img" aria-label="Arcade game: ships crossing a strait with three whales in it"></canvas>
   </section>
 
+  <section class="panel block together" id="together" aria-labelledby="tgTitle" hidden>
+    <header>
+      <h2 id="tgTitle">Listen together</h2>
+      <p>Listen to a real underwater microphone in the Salish Sea with whoever else is here right now. When two of you hear a whale within 20 seconds, it goes into everyone's logbook. No accounts and no chat: just an animal name and a button.</p>
+      <ol class="tg-steps"><li><b>1</b>Join a station</li><li><b>2</b>Listen, ideally with headphones</li><li><b>3</b>Hear a call? Press the big button</li></ol>
+    </header>
+    <div class="tg-col">
+      <div class="tg-join">
+        <span class="tg-you">You are <b id="tgName">a new listener</b><button class="btn small" id="tgReroll" type="button">New name</button></span>
+        <label class="pick" for="tgStation">Station <select id="tgStation"></select></label>
+        <button class="btn primary" id="tgJoin" type="button">Join and listen</button>
+      </div>
+      <p class="tg-status" id="tgStatus" role="status"><span class="dot" id="tgDot"></span><span id="tgStatusText">Not in the room yet. Press "Join and listen".</span></p>
+      <canvas id="tgSpec" role="img" aria-label="Spectrogram of the live hydrophone sound everyone in this room is hearing"></canvas>
+      <div class="tg-now"><span>Detector right now:</span><b id="tgReading">Join to start the detector on the live sound.</b><button class="btn small" id="tgSound" type="button" aria-pressed="true" hidden>Mute</button></div>
+      <div class="tg-flag">
+        <button class="tg-big" id="tgFlag" type="button" disabled>I hear a whale!</button>
+        <div class="tg-species"><span>Which one? (optional)</span><div class="seg" role="group" aria-label="Which whale, optional" id="tgSpecies"><button type="button" data-v="" aria-pressed="true">Not sure</button><button type="button" data-v="orca" aria-pressed="false">Orca</button><button type="button" data-v="humpback" aria-pressed="false">Humpback</button><button type="button" data-v="right" aria-pressed="false">Right whale</button></div><span>Orcas are the whales that live here.</span></div>
+        <p class="tg-msg" id="tgMsg">Orca calls sound like squeaky whistles, squeals and buzzes over the hiss of the water.</p>
+      </div>
+      <div class="tg-alerts" id="tgAlerts" aria-live="polite"></div>
+    </div>
+    <div class="tg-col">
+      <div class="tg-box"><h3><span class="tg-count num" id="tgCount">0</span><span id="tgCountText">listening on this station right now</span></h3><div class="tg-people" id="tgPeople"></div><p class="tg-sub" id="tgElse"></p></div>
+      <div class="tg-box"><h3>One detector, taught by everyone</h3><p id="tgLabels">Answers given in the listening room are shared, so each one helps every listener's detector.</p><p class="tg-sub" id="tgLabelsMine"></p><div><button class="btn small" id="tgToRoom" type="button">Label clips in the listening room</button></div></div>
+    </div>
+    <div class="tg-wide tg-log">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:6px">Group logbook: calls confirmed by two or more listeners</h3>
+      <div class="tablebox"><table><thead><tr><th>When</th><th>Station</th><th>Whale</th><th>Heard by</th><th>What the detector said</th></tr></thead><tbody id="tgLog"></tbody></table></div>
+      <p class="tg-empty" id="tgLogEmpty">No confirmed calls yet. Be one of the first two to hear one.</p>
+    </div>
+    <p class="tg-wide tg-sub">What is real: the sound (Orcasound's live hydrophones, under a minute behind) and the people (each name is someone with this page open). A confirmed call means two listeners agreed; no expert has checked it, and boats, waves and the hydrophone itself can sound like whales. The detector is the same one evaluated in the listening room, trained on synthetic calls, and it is often unsure about real sea noise.</p>
+  </section>
+
   <section class="panel block" id="hydro" hidden>
     <header><h2>Live hydrophone</h2><p>Real underwater sound, right now, from Orcasound's hydrophones in the Salish Sea, where orcas actually live. The detector runs on it as it arrives, under a minute behind.</p></header>
     <div class="clipmeta"><label class="pick" for="hydroNode">Station <select id="hydroNode"></select></label><button class="btn small primary" id="btnHydro" type="button">Start listening</button><button class="btn small" id="btnHydroPlay" type="button" aria-pressed="false">Play the sound</button><span class="guess" id="hydroStatus">Not listening yet.</span></div>
@@ -383,6 +467,7 @@ td.r,th.r{text-align:right}
       <li>The live hydrophone panel, when the page is served by the SirenSong server: real underwater sound from the Salish Sea, classified as it arrives.</li>
       <li>The ships, when the page is served by the SirenSong server: live positions, names, speeds and courses from Finland's open AIS feed, refreshed every 15 seconds.</li>
       <li>The test recordings in the listening room, where bundled: real whales recorded by hydrophone. The detector never trains on them unless you label one.</li>
+      <li>The people in Listen together: each name is someone with the page open on the SirenSong server. A confirmed call means two of them agreed, not that an expert checked it.</li>
       <li>The detector: audio synthesised at 8 kHz, a 512-point FFT, and a neural network (432 features, 32 hidden units) trained from scratch when the page loads and retrained by your labels.</li>
       <li>Lethality by speed, from the logistic curve in Vanderlaan and Taggart (2007).</li>
     </ul></div>
@@ -1889,7 +1974,7 @@ Sim.prototype.stage = function () {
     putAvatar($('#tutorAv'), who, ok ? 'happy' : who === 'kana' ? 'smug' : 'worried');
     const mine = WHO[cur.truth] ? (ok ? "Yes, that's me! " : "That one was me. ") : (ok ? 'Correct. ' : `That was ${LABEL[cur.truth].toLowerCase()}. `);
     $('#tutorText').textContent = mine + TIPS[cur.truth] + (ok ? ' You earned a treat.' : ''); $('#btnNext').hidden = false;
-    sim.label(cur, k);
+    sim.label(cur, k); tgShare(cur.feat, k);
     setTimeout(() => { sim.retrain(4); renderAcc(); }, 30);
   }
   // ---------- real recordings: decode, resample to 8 kHz, slide a 1.5 s window, classify each ----------
@@ -1941,7 +2026,7 @@ Sim.prototype.stage = function () {
   function teachReal(k) {
     const w = real.wins[real.i], before = `${LABEL[w.top].toLowerCase()} ${Math.round(w.p * 100)}%`;
     for (const b of $('#answers').children) { b.disabled = true; if (b.dataset.k === k) b.dataset.state = 'right'; }
-    for (let r = 0; r < 3; r++) sim.label(cur, k); sim.nLabels -= 2;
+    for (let r = 0; r < 3; r++) sim.label(cur, k); sim.nLabels -= 2; tgShare(cur.feat, k);
     $('#tutorText').textContent = 'Retraining on your label';
     setTimeout(() => {
       sim.retrain(6); classifyReal(); const after = `${LABEL[w.top].toLowerCase()} ${Math.round(w.p * 100)}%`;
@@ -1976,7 +2061,7 @@ Sim.prototype.stage = function () {
       + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="${T.magenta}"/>`).join('')
       + `<circle cx="${last[0]}" cy="${last[1]}" r="5" fill="${T.magenta}" stroke="${T.panel}" stroke-width="2"/><text x="${last[0] + 9}" y="${last[1] + 4}" font-size="13" font-weight="700" fill="${T.ink}">${Math.round(H[H.length - 1].acc * 100)}%</text>`
       + `<text x="${L}" y="${Hh - 8}" font-size="11" fill="${T.ink2}">0 labels</text><text x="${W - R}" y="${Hh - 8}" text-anchor="end" font-size="11" fill="${T.ink2}">${xmax} labels</text>`;
-    $('#accSub').textContent = nMine + nCrowd === 0 ? 'Starts from a library of mostly clean recordings.' : `${nMine} ${nMine === 1 ? 'label' : 'labels'} from you, ${nCrowd} from volunteers.`;
+    $('#accSub').textContent = nMine + nCrowd + tg.added === 0 ? 'Starts from a library of mostly clean recordings.' : `${nMine} ${nMine === 1 ? 'label' : 'labels'} from you, ${nCrowd} from simulated volunteers${tg.added ? `, ${tg.added} shared by other listeners` : ''}.`;
   }
 
   // ---------- Claude and voice (light up only where the page can reach them) ----------
@@ -2012,7 +2097,7 @@ Sim.prototype.stage = function () {
   async function poll() { if (!live || !sim || sim.forecast) return; try { takeShips(await fetchShips()); } catch (e) { feedErr = String(e && e.message || e); } }
 
   // ---------- live hydrophone: fetch the newest stream segment, pull the audio out of it, classify it ----------
-  const hy = { on: false, node: null, name: '', last: null, pcm: new Float32Array(0), timer: 0, play: false, segs: 0, busy: false, hits: {}, prev: null };
+  const hy = { on: false, node: null, name: '', last: null, pcm: new Float32Array(0), timer: 0, play: false, segs: 0, busy: false, hits: {}, prev: null, playAt: 0, srcs: [], reading: null, err: null, playErr: null, onTick: null, nodes: [] };
   // MPEG-TS to raw audio frames: collect the payload of the first audio stream found
   function tsAudio(buf) {
     const b = new Uint8Array(buf), out = []; let pid = -1, total = 0;
@@ -2031,7 +2116,22 @@ Sim.prototype.stage = function () {
     imgs.forEach((img, n) => { for (let r = 0; r < IMG_ROWS; r++) for (let f = 0; f < NFRAME; f++) { const v = img[r * NFRAME + f] * 3, j = (r * tmp.width + n * NFRAME + f) * 4; id.data[j] = LUT[v]; id.data[j + 1] = LUT[v + 1]; id.data[j + 2] = LUT[v + 2]; id.data[j + 3] = 255; } });
     tc.putImageData(id, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(tmp, 0, 0, canvas.width, canvas.height);
   }
-  function playPcm(x) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); const buf = actx.createBuffer(1, x.length, SR), d = buf.getChannelData(0); let pk = 1e-6; for (let i = 0; i < x.length; i++) pk = Math.max(pk, Math.abs(x[i])); for (let i = 0; i < x.length; i++) d[i] = x[i] / pk * 0.6; const src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); src.start(); } catch (e) { /* no audio here */ } }
+  // Plays each new stream segment at its full sample rate, queued end to end so the sound runs on without gaps or overlaps
+  async function playLive(raw) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume().catch(() => { });
+      const ab = await actx.decodeAudioData(raw); if (!hy.play) return;
+      const d = ab.getChannelData(0); let pk = 1e-4; for (let i = 0; i < d.length; i += 3) pk = Math.max(pk, Math.abs(d[i]));
+      const g = actx.createGain(), src = actx.createBufferSource(); g.gain.value = Math.min(40, 0.6 / pk); src.buffer = ab; src.connect(g); g.connect(actx.destination);
+      const now = actx.currentTime; if (hy.playAt < now + 0.05 || hy.playAt > now + 40) hy.playAt = now + 0.15;
+      src.start(hy.playAt); hy.playAt += ab.duration; hy.srcs.push(src); src.onended = () => { hy.srcs = hy.srcs.filter(q => q !== src); }; hy.playErr = null;
+    } catch (e) { hy.playErr = 'This browser cannot play the stream\'s AAC sound. Firefox, Safari and Edge can.'; }
+  }
+  function setPlay(on) {
+    hy.play = on; $('#btnHydroPlay').setAttribute('aria-pressed', String(on)); $('#tgSound').setAttribute('aria-pressed', String(on)); $('#tgSound').textContent = on ? 'Mute' : 'Unmute';
+    if (on) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume().catch(() => { }); } catch (e) { /* no audio here */ } }
+    else { for (const q of hy.srcs) try { q.stop(); } catch (e) { /* already stopped */ } hy.srcs = []; hy.playAt = 0; }
+  }
   async function hydroTick() {
     if (!hy.on || hy.busy || !sim.ready) return; hy.busy = true; const st = $('#hydroStatus');
     try {
@@ -2039,15 +2139,15 @@ Sim.prototype.stage = function () {
       const segs = (await r.text()).split('\n').map(l => l.trim()).filter(l => /^live[0-9]+\.ts$/.test(l)); if (!segs.length) throw new Error('the stream has no segments yet');
       const seg = segs[segs.length - 1]; if (seg === hy.last) { st.textContent = `Listening to ${hy.name}. Waiting for the next few seconds of sound.`; return; }
       const sr = await fetch(`hydro/${hy.node}/${seg}`, { cache: 'no-store' }); if (!sr.ok) throw new Error('segment HTTP ' + sr.status);
-      const frames = tsAudio(await sr.arrayBuffer()); if (frames.length < 200) throw new Error('no audio found in the stream segment');
+      const frames = tsAudio(await sr.arrayBuffer()); if (frames.length < 200) throw new Error('no audio found in the stream segment'); const raw = frames.slice().buffer;
       const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, ab = await new OC(1, SR, SR).decodeAudioData(frames.buffer); let x = ab.getChannelData(0);
       if (ab.sampleRate !== SR) { const n = Math.floor(x.length * SR / ab.sampleRate), y = new Float32Array(n), q = ab.sampleRate / SR; for (let i = 0; i < n; i++) y[i] = x[Math.min(x.length - 1, Math.round(i * q))]; x = y; }
-      hy.last = seg; hy.segs++; if (hy.play) playPcm(x);
+      hy.last = seg; hy.segs++; if (hy.play) playLive(raw);
       const keep = Math.min(hy.pcm.length, SR * 20), all = new Float32Array(keep + x.length); all.set(hy.pcm.subarray(hy.pcm.length - keep)); all.set(x, keep); hy.pcm = all;
       const wins = realWindows(all, hy.segs); if (!wins) throw new Error('the stream is silent');
       const fresh = all.length / SR - x.length / SR, tally = {}, sure = {}; let n = 0;
       for (const w of wins) { const p = sim.net.predict(w.feat); let b = 0; for (let k = 1; k < 5; k++) if (p[k] > p[b]) b = k; w.top = CLASSES[b]; w.p = p[b]; if (w.t0 >= fresh - 0.8) { n++; tally[w.top] = (tally[w.top] || 0) + 1; if (b < 3 && w.p >= 0.7) sure[w.top] = (sure[w.top] || 0) + 1; } }
-      drawStrip($('#hydroSpec'), wins.filter(w => w.t0 >= fresh - 0.8).filter((w, i) => i % 2 === 0).slice(-8).map(w => w.img));
+      const strip = wins.filter(w => w.t0 >= fresh - 0.8).filter((w, i) => i % 2 === 0).slice(-8).map(w => w.img); drawStrip($('#hydroSpec'), strip); drawStrip($('#tgSpec'), strip);
       const order = Object.entries(tally).sort((a, b) => b[1] - a[1]), whale = Object.entries(sure).sort((a, b) => b[1] - a[1])[0], secs = (x.length / SR).toFixed(0);
       const mixed = order.map(e => LABEL[e[0]].toLowerCase() + ' ' + e[1]).join(', '), whaleWins = order.filter(e => WHO[e[0]]).reduce((s, e) => s + e[1], 0);
       $('#hydroTally').textContent = `Last ${secs} s in ${n} windows: ${mixed}.`;
@@ -2057,18 +2157,195 @@ Sim.prototype.stage = function () {
       else if (strong) $('#hydroVerdict').textContent = `Possible ${LABEL[strong].toLowerCase()} in the last ${secs} seconds. Waiting for the next segment to agree before calling it.`;
       else if (whaleWins >= n / 2) $('#hydroVerdict').textContent = `There is sound in the water, but the detector's guesses disagree. Mixed guesses like this usually mean boat or water noise, not a whale. Press "Play the sound" and judge by ear.`;
       else $('#hydroVerdict').textContent = `No whale calls in the last ${secs} seconds. The detector hears mostly ${order.length ? LABEL[order[0][0]].toLowerCase() : 'nothing'}.`;
+      // A short version for Listen together, and the reading sent with a flag: the top class and in how many of the newest windows
+      hy.reading = order.length ? { cls: order[0][0], k: order[0][1], n, node: hy.node, at: Date.now(), text: confirmed ? `${LABEL[strong]} in ${whale[1]} of ${n} windows, two segments running` : strong ? `possibly ${LABEL[strong].toLowerCase()}, ${whale[1]} of ${n} windows` : whaleWins >= n / 2 ? `mixed guesses (${mixed}), usually boat or water noise` : `no whale calls; mostly ${LABEL[order[0][0]].toLowerCase()} in ${order[0][1]} of ${n} windows` } : null; hy.err = null;
       st.textContent = `Listening to ${hy.name}. ${hy.segs} ${hy.segs === 1 ? 'segment' : 'segments'} analysed, latest ${seg.replace('.ts', '')}.`;
-    } catch (e) { st.textContent = e && e.name === 'EncodingError' ? 'This browser cannot decode the stream\'s AAC audio. Try Chrome, Edge, Safari or Firefox.' : `Live hydrophone problem: ${e && e.message || e}. Trying again shortly.`; }
-    finally { hy.busy = false; }
+    } catch (e) { hy.reading = null; hy.err = e && e.name === 'EncodingError' ? 'This browser cannot decode the stream\'s AAC audio. Firefox, Safari and Edge can.' : `${e && e.message || e}`; st.textContent = e && e.name === 'EncodingError' ? hy.err : `Live hydrophone problem: ${hy.err}. Trying again shortly.`; }
+    finally { hy.busy = false; if (hy.onTick) hy.onTick(); }
   }
   async function initHydro() {
     try {
       const r = await fetch('api/hydro', { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); if (!j || !Array.isArray(j.nodes) || !j.nodes.length) return;
       const sel = $('#hydroNode'); sel.innerHTML = j.nodes.map(n => `<option value="${esc(n.id)}">${esc(n.name)}</option>`).join(''); $('#hydro').hidden = false;
-      const pick = () => { hy.node = sel.value; hy.name = sel.options[sel.selectedIndex].textContent; hy.last = null; hy.pcm = new Float32Array(0); hy.segs = 0; hy.prev = null; }; pick(); sel.addEventListener('change', () => { pick(); if (hy.on) hydroTick(); });
-      $('#btnHydro').addEventListener('click', () => { hy.on = !hy.on; $('#btnHydro').textContent = hy.on ? 'Stop listening' : 'Start listening'; clearInterval(hy.timer); if (hy.on) { $('#hydroStatus').textContent = `Connecting to ${hy.name}`; hydroTick(); hy.timer = setInterval(hydroTick, 5000); } else $('#hydroStatus').textContent = 'Stopped.'; });
-      $('#btnHydroPlay').addEventListener('click', () => { hy.play = !hy.play; $('#btnHydroPlay').setAttribute('aria-pressed', String(hy.play)); });
+      hy.nodes = j.nodes.map(n => ({ id: String(n.id), name: String(n.name) }));
+      const pick = () => { hy.node = sel.value; hy.name = sel.options[sel.selectedIndex].textContent; hy.last = null; hy.pcm = new Float32Array(0); hy.segs = 0; hy.prev = null; hy.reading = null; hy.err = null; }; pick(); sel.addEventListener('change', () => { pick(); if (hy.on) hydroTick(); });
+      hy.setNode = id => { if (sel.value === id) return; sel.value = id; sel.dispatchEvent(new Event('change')); };
+      hy.start = () => { if (hy.on) return; hy.on = true; $('#btnHydro').textContent = 'Stop listening'; clearInterval(hy.timer); $('#hydroStatus').textContent = `Connecting to ${hy.name}`; hydroTick(); hy.timer = setInterval(hydroTick, 5000); };
+      hy.stop = () => { hy.on = false; $('#btnHydro').textContent = 'Start listening'; clearInterval(hy.timer); $('#hydroStatus').textContent = 'Stopped.'; hy.reading = null; if (hy.onTick) hy.onTick(); };
+      $('#btnHydro').addEventListener('click', () => { if (hy.on) hy.stop(); else hy.start(); });
+      $('#btnHydroPlay').addEventListener('click', () => setPlay(!hy.play));
+      initTogether();
     } catch (e) { /* no live hydrophone in this copy */ }
+  }
+
+  // ---------- Listen together: one shared live listening room per hydrophone station ----------
+  // Anonymous names that the server checks against the same word list, presence over Server-Sent Events, flags that two different
+  // listeners must agree on within 20 s, a shared logbook, and listening-room labels shared with every listener's detector.
+  const TG_ANIMALS = ['Puffin', 'Otter', 'Seal', 'Heron', 'Gull', 'Tern', 'Cormorant', 'Pelican', 'Octopus', 'Starfish', 'Urchin', 'Crab', 'Salmon', 'Herring', 'Sea Lion', 'Kelp', 'Sandpiper', 'Plover', 'Albatross', 'Petrel', 'Murre', 'Guillemot', 'Eider', 'Loon', 'Grebe', 'Anemone', 'Limpet', 'Nautilus', 'Seahorse', 'Jellyfish'];
+  const TG_SPECIES = { '': 'Whale, species not picked', orca: 'Orca', humpback: 'Humpback', right: 'Right whale' };
+  const tg = { joined: false, online: false, es: null, sid: null, token: null, name: '', station: null, here: [], counts: {}, flags: [], log: [], fresh: null, confirm: null, labels: { n: 0, listeners: 0 }, seen: 0, mine: new Set(), queue: [], posting: 0, syncing: false, added: 0, sent: 0, sp: '', retry: 0, pollT: 0, ok: false, lastConfirm: '', lastFlags: '' };
+  const tgNameOk = s => { const m = /^([A-Za-z ]{2,20}) ([1-9][0-9]?)$/.exec(typeof s === 'string' ? s : ''); return !!m && TG_ANIMALS.includes(m[1]); };
+  const tgRandomName = () => TG_ANIMALS[Math.floor(Math.random() * TG_ANIMALS.length)] + ' ' + (1 + Math.floor(Math.random() * 99));
+  const stationName = id => { const n = hy.nodes.find(q => q.id === id); return n ? n.name : String(id); };
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  function tgSetName(n) { tg.name = n; $('#tgName').textContent = n; try { localStorage.setItem('sirensong-together-name', n); } catch (e) { /* fine */ } }
+  function tgMsg(text, bad) { const m = $('#tgMsg'); m.textContent = text; m.dataset.bad = bad ? '1' : '0'; }
+  async function tgPost(route, body) {
+    const r = await fetch('api/together/' + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: tg.sid, token: tg.token, ...body }) });
+    const j = await r.json().catch(() => null); if (!r.ok || !j || !j.ok) { const e = new Error(j && j.error ? j.error : 'HTTP ' + r.status); e.status = r.status; throw e; } return j;
+  }
+  const tgFlags = list => (Array.isArray(list) ? list : []).map(f => ({ name: String(f.name), species: TG_SPECIES[f.species] ? f.species : '', until: performance.now() + Math.max(0, Math.min(20000, +f.ttl || 0)) }));
+  function tgConnect() {
+    if (!tg.joined) return; if (tg.es) tg.es.close();
+    const es = new EventSource(`api/together/live?station=${encodeURIComponent(tg.station)}&name=${encodeURIComponent(tg.name)}`); tg.es = es;
+    const on = (ev, fn) => es.addEventListener(ev, e => { if (tg.es !== es) return; let d; try { d = JSON.parse(e.data); } catch (x) { return; } if (d) fn(d); });
+    on('hello', d => { tg.sid = d.sid; tg.token = d.token; tg.online = true; tgSetName(d.name); tg.log = Array.isArray(d.logbook) ? d.logbook : []; tg.flags = tgFlags(d.flags); if (d.labels) tg.labels = d.labels; tgFlushQueue(); tgSync(); tgRender(); });
+    on('presence', d => { tg.counts = d.counts || {}; tg.here = Array.isArray(d.here) ? d.here : []; tgRender(); });
+    on('flag', d => { tg.flags = tg.flags.filter(f => f.name !== d.name).concat(tgFlags([d])); tgRender(); });
+    on('confirmed', d => tgConfirmed(d.entry, d.update));
+    on('labels', d => { tg.labels = { n: +d.n || 0, listeners: +d.listeners || 0 }; tgSync(); tgRender(); });
+    es.onerror = () => { if (tg.es !== es) return; es.close(); tg.es = null; tg.sid = null; tg.online = false; tgRender(); clearTimeout(tg.retry); if (tg.joined) tg.retry = setTimeout(tgConnect, 3000); };
+  }
+  function tgConfirmed(entry, update) {
+    if (!entry || !Array.isArray(entry.by)) return;
+    const i = tg.log.findIndex(e => e.id === entry.id); if (i >= 0) tg.log[i] = entry; else tg.log.push(entry); if (tg.log.length > 50) tg.log = tg.log.slice(-50);
+    tg.fresh = entry.id;
+    if (entry.station === tg.station) {
+      tg.flags = []; tg.confirm = { entry, until: performance.now() + 45000 };
+      if (!update) { const sp = TG_SPECIES[entry.species] || TG_SPECIES['']; sim.say('heard', `Listen together: ${entry.by.join(' and ')} heard a whale at ${entry.stationName} (${sp.toLowerCase()})`); if (WHO[entry.species]) toast(WHO[entry.species], `${entry.by.length} listeners heard a real ${LABEL[entry.species].toLowerCase()}?`); }
+    }
+    tgRender();
+  }
+  // Join: hear the station, appear in the room, and turn on the flag button
+  function tgJoin() {
+    if (tg.joined) { tgLeave(); return; }
+    tg.joined = true; clearInterval(tg.pollT); setPlay(true); hy.setNode(tg.station); hy.start(); tgConnect();
+    $('#tgJoin').textContent = 'Leave'; $('#tgJoin').classList.remove('primary'); $('#tgSound').hidden = false; tgMsg('Listen for a few seconds. Whale calls stand out from the steady hiss.'); tgRender();
+  }
+  function tgLeave() {
+    if (tg.sid) tgPost('leave', {}).catch(() => { });
+    tg.joined = false; tg.online = false; if (tg.es) tg.es.close(); tg.es = null; tg.sid = null; clearTimeout(tg.retry); setPlay(false); hy.stop();
+    $('#tgJoin').textContent = 'Join and listen'; $('#tgJoin').classList.add('primary'); $('#tgSound').hidden = true; tg.flags = []; tg.confirm = null; tgMsg('You left the room. Join again any time.');
+    tgPoll(); tg.pollT = setInterval(tgPoll, 10000); tgRender();
+  }
+  function tgMove(id) {
+    if (!id || id === tg.station) return; tg.station = id; $('#tgStation').value = id; tg.flags = []; tg.confirm = null; tg.here = [];
+    if (tg.joined) { hy.setNode(id); if (tg.sid) tgPost('move', { station: id }).then(j => { tg.flags = tgFlags(j.flags); tgRender(); }).catch(() => tgConnect()); }
+    else tgPoll();
+    tgRender();
+  }
+  async function tgPoll() {
+    try {
+      const r = await fetch(`api/together/state?station=${encodeURIComponent(tg.station)}`, { cache: 'no-store' }); const j = await r.json(); if (!r.ok || !j.ok) throw new Error();
+      if (tg.joined) return; tg.ok = true; $('#together').hidden = false; $('#btnTogether').hidden = false;
+      tg.counts = j.counts || {}; tg.here = Array.isArray(j.here) ? j.here : []; tg.log = Array.isArray(j.logbook) ? j.logbook : []; tg.labels = j.labels || tg.labels; tg.flags = tgFlags(j.flags); tgRender();
+    } catch (e) { if (!tg.ok) { $('#together').hidden = true; $('#btnTogether').hidden = true; } }
+  }
+  async function tgFlag() {
+    if (!tg.sid) return; const b = $('#tgFlag'); b.disabled = true; setTimeout(() => { b.disabled = !tg.sid; }, 1500);
+    const r = hy.reading && hy.reading.node === tg.station && Date.now() - hy.reading.at < 40000 ? { cls: hy.reading.cls, k: hy.reading.k, n: hy.reading.n } : null;
+    try { const j = await tgPost('flag', { species: tg.sp, reading: r }); tgMsg(j.confirmed ? 'Confirmed! Someone else heard it too.' : j.joined ? 'You heard it too: your name is in the logbook.' : 'Flagged. Everyone on this station is now listening closely.'); }
+    catch (e) { tgMsg(e.status === 429 ? cap1(e.message) + '.' : `That did not go through: ${e.message}.`, true); if (e.status === 403) tgConnect(); }
+  }
+  // Labels from the listening room go to everyone; everyone else's come back here and the detector retrains on them
+  function tgShare(feat, cls) {
+    if (!feat || !CLASSES.includes(cls)) return; const item = { cls, feat: Array.from(feat, v => Math.round(v * 1e4) / 1e4) }; if (!item.feat.every(Number.isFinite)) return;
+    if (tg.sid) tgSend(item); else { tg.queue.push(item); if (tg.queue.length > 30) tg.queue.shift(); } tgRender();
+  }
+  async function tgSend(item) {
+    tg.posting++;
+    try { const j = await tgPost('label', item); tg.mine.add(j.id); tg.sent++; tg.labels = { n: j.n, listeners: j.listeners }; }
+    catch (e) { if (e.status !== 429) tg.queue.push(item); }
+    finally { tg.posting--; tgRender(); }
+  }
+  function tgFlushQueue() { for (const it of tg.queue.splice(0, 30)) tgSend(it); }
+  async function tgSync() {
+    if (tg.syncing) return; if (tg.posting || !sim || !sim.ready) { setTimeout(tgSync, 1000); return; }
+    tg.syncing = true; let got = 0;
+    try {
+      for (let guard = 0; guard < 10; guard++) {
+        const r = await fetch(`api/together/labels?since=${tg.seen}`, { cache: 'no-store' }), j = await r.json(); if (!r.ok || !j.ok || !Array.isArray(j.labels)) break;
+        for (const l of j.labels) {
+          tg.seen = Math.max(tg.seen, +l.id || 0); if (tg.mine.has(l.id)) continue; const y = CLASSES.indexOf(l.cls);
+          if (y < 0 || !Array.isArray(l.feat) || l.feat.length !== NFEAT || !l.feat.every(Number.isFinite)) continue;
+          sim.label({ feat: l.feat }, l.cls); tg.added++; got++; // the same path as a label given on this page
+        }
+        if (!j.more) break;
+      }
+    } catch (e) { /* try again on the next update */ } finally { tg.syncing = false; }
+    if (got) setTimeout(() => { sim.retrain(4); renderAcc(); tgRender(); }, 30);
+  }
+  function tgRender() {
+    if (!tg.station) return; const now = performance.now(), sn = stationName(tg.station), st = $('#tgStatus'), dot = $('#tgDot');
+    let text, state = '';
+    if (!tg.joined) text = 'Not in the room yet. Press "Join and listen".';
+    else if (!tg.online) text = 'Connecting to the room…';
+    else if (hy.err && !hy.reading) { text = hy.err.includes('AAC') ? `In the room as ${tg.name}, but this browser cannot decode the stream's sound. Firefox can.` : `In the room as ${tg.name}, but there is no live sound from ${sn} right now.`; state = 'error'; }
+    else if (!hy.reading) text = `In the room as ${tg.name}. Fetching the newest sound from ${sn}${sim && sim.ready ? '' : ' while the detector finishes training'}…`;
+    else { text = `In the room as ${tg.name}. ${hy.play ? (hy.playErr || `Playing live sound from ${sn}.`) : `Sound muted; the detector is still listening to ${sn}.`}`; state = 'live'; }
+    $('#tgStatusText').textContent = text; st.dataset.state = state; dot.dataset.state = state;
+    const rd = hy.reading && hy.reading.node === tg.station ? hy.reading : null;
+    $('#tgReading').textContent = rd ? cap1(rd.text) + '.' : tg.joined ? (hy.err ? 'no sound to analyse right now.' : 'waiting for the first few seconds of sound.') : 'Join to start the detector on the live sound.';
+    $('#tgFlag').disabled = !tg.sid;
+    // who is here
+    const here = tg.here, n = here.length; $('#tgCount').textContent = n; $('#tgCountText').textContent = `${n === 1 ? 'person' : 'people'} listening on ${sn} right now`;
+    $('#tgPeople').innerHTML = here.map(h => `<span class="tg-person" data-me="${tg.joined && h === tg.name ? 1 : 0}">${esc(h)}${tg.joined && h === tg.name ? ' (you)' : ''}</span>`).join('') || `<span class="tg-sub">${tg.joined ? 'Joining…' : 'Nobody yet. Join and invite a friend to open this page.'}</span>`;
+    const other = Object.entries(tg.counts).filter(e => e[0] !== tg.station && e[1] > 0).map(e => `${stationName(e[0])} ${e[1]}`);
+    $('#tgElse').textContent = other.length ? `Also listening now: ${other.join(', ')}.` : 'Nobody is on the other stations right now.';
+    // the shared detector
+    const L = tg.labels;
+    $('#tgLabels').innerHTML = L.n ? `Trained with <b class="num">${plural(L.n, 'shared label', 'shared labels')}</b> from <b class="num">${plural(L.listeners, 'listener', 'listeners')}</b>.` : 'No shared labels yet. Answer a clip in the listening room and every listener\'s detector learns from it.';
+    $('#tgLabelsMine').textContent = `Yours: ${tg.sent} shared by you, ${tg.added} learned from others${tg.queue.length ? `, ${tg.queue.length} waiting to be shared when you join` : ''}.`;
+    // logbook, newest first
+    const rows = tg.log.slice(-12).reverse();
+    $('#tgLog').innerHTML = rows.map(e => {
+      const d = new Date(e.at), today = d.toDateString() === new Date().toDateString(), when = (today ? '' : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ') + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const det = Array.isArray(e.detector) && e.detector.length ? e.detector.slice(0, 3).map(x => `${x.name}: ${(LABEL[x.cls] || 'unknown').toLowerCase()} in ${x.k} of ${x.n} windows`).join('; ') + (e.detector.length > 3 ? '; …' : '') : 'No reading: no decoded sound on their screens';
+      return `<tr data-new="${e.id === tg.fresh ? 1 : 0}"><td class="num">${esc(when)}</td><td>${esc(e.stationName || stationName(e.station))}</td><td><b>${esc(TG_SPECIES[e.species] || TG_SPECIES[''])}</b></td><td>${esc(e.by.join(', '))}</td><td>${esc(det)}</td></tr>`;
+    }).join('');
+    $('#tgLogEmpty').hidden = rows.length > 0;
+    tgAlerts(now, sn);
+  }
+  function tgAlerts(now, sn) {
+    now = now || performance.now(); sn = sn || stationName(tg.station); const box = $('#tgAlerts');
+    let cb = $('#tgConfirmBox'), fb = $('#tgFlagsBox'), ob = $('#tgOfflineBox');
+    if (!cb) { ob = el('div'); ob.id = 'tgOfflineBox'; cb = el('div'); cb.id = 'tgConfirmBox'; fb = el('div', 'tg-alerts'); fb.id = 'tgFlagsBox'; box.append(ob, cb, fb); }
+    const off = tg.joined && hy.err && !hy.reading ? (hy.err.includes('AAC') ? `<b>This browser cannot decode the live sound.</b> Firefox can. You can still see who is here, flag along with others and read the logbook.` : `<b>No live sound from ${esc(sn)} right now.</b> ${esc(cap1(hy.err))}. Orcasound's stations go up and down; pick another station above. Who is here, flags and the logbook still work.`) : '';
+    if (ob.dataset.k !== off) { ob.dataset.k = off; ob.innerHTML = off ? `<div class="tg-alert" data-kind="offline">${off}</div>` : ''; }
+    const c = tg.confirm && tg.confirm.until > now ? tg.confirm.entry : null, ck = c ? c.id + '|' + c.by.length : '';
+    if (cb.dataset.k !== ck) {
+      cb.dataset.k = ck;
+      if (!c) cb.innerHTML = '';
+      else {
+        const det = Array.isArray(c.detector) && c.detector.length ? `The detector on ${esc(c.detector[0].name)}'s screen heard ${esc((LABEL[c.detector[0].cls] || 'unknown').toLowerCase())} in ${c.detector[0].k} of ${c.detector[0].n} windows at that moment.` : 'Nobody\'s detector had a reading at that moment.';
+        const t = new Date(c.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        cb.innerHTML = `<div class="tg-alert" data-kind="confirmed" role="alert"><h3>Whale call confirmed!</h3><p><b>${esc(TG_SPECIES[c.species] || TG_SPECIES[''])}</b> at ${esc(c.stationName)}, ${esc(t)}. Heard by <b>${esc(c.by.join(', '))}</b>.</p><small>${det} Added to the group logbook below.</small></div>`;
+      }
+    }
+    tg.flags = tg.flags.filter(f => f.until > now);
+    fb.innerHTML = tg.flags.map(f => {
+      const s = Math.ceil((f.until - now) / 1000), pct = Math.round(100 * (f.until - now) / 20000), sp = f.species ? ` (${TG_SPECIES[f.species].toLowerCase()}?)` : '', me = tg.joined && f.name === tg.name;
+      return `<div class="tg-alert" data-kind="flag">${me ? `<span><b>You</b> flagged a call${esc(sp)}. If someone else hears it in the next <b class="num">${s} s</b>, it is confirmed.</span>` : `<span><b>${esc(f.name)}</b> thinks they hear something${esc(sp)}… Listen closely! Hear it too? Press "I hear a whale!" <b class="num">${s} s</b> left.</span>`}<div class="tg-bar"><i style="width:${pct}%"></i></div></div>`;
+    }).join('');
+  }
+  function initTogether() {
+    const sel = $('#tgStation'); sel.innerHTML = hy.nodes.map(n => `<option value="${esc(n.id)}">${esc(n.name)}</option>`).join(''); tg.station = $('#hydroNode').value || (hy.nodes[0] && hy.nodes[0].id); sel.value = tg.station;
+    let saved = null; try { saved = localStorage.getItem('sirensong-together-name'); } catch (e) { /* fine */ } tgSetName(tgNameOk(saved) ? saved : tgRandomName());
+    sel.addEventListener('change', () => tgMove(sel.value));
+    $('#hydroNode').addEventListener('change', () => { if (tg.joined) tgMove($('#hydroNode').value); });
+    $('#tgJoin').addEventListener('click', tgJoin);
+    $('#tgFlag').addEventListener('click', tgFlag);
+    $('#tgSound').addEventListener('click', () => { setPlay(!hy.play); tgRender(); });
+    $('#tgReroll').addEventListener('click', () => { if (tg.sid) tgPost('rename', {}).then(j => { tgSetName(j.name); tgRender(); }).catch(e => tgMsg(cap1(e.message) + '.', true)); else tgSetName(tgRandomName()); });
+    $('#tgSpecies').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tg.sp = b.dataset.v; for (const q of $('#tgSpecies').children) q.setAttribute('aria-pressed', String(q === b)); });
+    $('#tgToRoom').addEventListener('click', () => $('#listening-room').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    $('#btnTogether').addEventListener('click', () => $('#together').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    hy.onTick = tgRender;
+    setInterval(() => { if (tg.flags.length || tg.confirm) tgAlerts(); }, 500);
+    setInterval(() => { if (tg.sid) tgPost('beat', {}).catch(e => { if (e.status === 403) tgConnect(); }); }, 15000);
+    window.addEventListener('pagehide', () => { if (tg.sid && navigator.sendBeacon) navigator.sendBeacon('api/together/leave', new Blob([JSON.stringify({ sid: tg.sid, token: tg.token })], { type: 'application/json' })); });
+    tgPoll(); tg.pollT = setInterval(tgPoll, 10000);
   }
 
   // ---------- Rush hour: a self-contained arcade round, separate from the main simulation ----------

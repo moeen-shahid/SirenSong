@@ -78,6 +78,96 @@ for the hydrophone.
 
 Live audio: Orcasound (orcasound.net), open data on AWS.
 
+## Listen together
+
+People anywhere listen to the same live hydrophone at the same time and help each other find
+whales. It is citizen science for students, whale watchers and conservation volunteers. The
+"Listen together" section sits just above the live hydrophone panel; the "Listen together"
+button at the top of the page jumps to it.
+
+![Three listeners see the same confirmed call](docs/screenshots/together-three-listeners.png)
+
+*Three browser windows on the real Orcasound Lab stream. The flags in this screenshot were
+pressed to show the feature, not because anyone heard a whale: the detector heard open water.*
+
+1. **Join.** Pick a station and press "Join and listen". You get an anonymous name such as
+   "Puffin 42", kept in your browser; "New name" gives you another. There are no accounts,
+   no chat and no free text anywhere. The server only accepts names built from its own word
+   list and gives you a new one otherwise. The panel shows how many people are on your
+   station, their names, and who is on the other stations.
+2. **Listen.** Everyone on a station hears the same Orcasound stream, played in the page,
+   with the detector's reading for the newest seconds under it.
+3. **Flag a call.** Press "I hear a whale!", and pick orca, humpback or right whale if you
+   like. Orcas are the ones that live there. Everyone on the station sees "Puffin 42 thinks
+   they hear something…" with a 20-second countdown. When a second listener flags the same
+   station within those 20 seconds, it becomes a **confirmed call**. Everyone sees it at
+   once, with who heard it and what the detector was reading on their screens at that
+   moment. Flags in the next 20 seconds add their names to the same call.
+4. **Logbook.** Confirmed calls go into a shared logbook with the time, station, species, the
+   listeners and the detector's reading. It is saved in `data/logbook.json`, which git
+   ignores, so it survives a restart.
+5. **One detector, taught by everyone.** When you answer a clip in the listening room, the
+   clip's 432 detector features and your answer go to the server. Once you join, your detector
+   adds the answers from everyone else through the same `sim.label` and `sim.retrain` path
+   as your own answers, and the panel shows a line like "Trained with 37 shared labels from 6
+   listeners". Answers you give before joining are sent when you join. They are saved in
+   `data/shared-labels.json`.
+
+### Try it with several windows
+
+    node server.js
+
+Open http://localhost:8080 in two or three windows side by side. Use Firefox if you can,
+because it decodes the stream's AAC audio. Chromium builds without AAC can still join, flag
+and read the logbook, and they say that they cannot play the sound. In each window, press
+"Listen together" at the top, choose the same station (Orcasound Lab is usually live) and
+press "Join and listen". Each window becomes its own listener. Press "I hear a whale!" in
+one window, then in another within 20 seconds, and all of them show the confirmed call.
+
+`DATA_DIR=/some/folder node server.js` keeps the logbook and shared labels somewhere else,
+for example to start a demo with an empty logbook.
+
+### How it works
+
+The server keeps the rooms in memory and pushes updates to the page with Server-Sent Events.
+It needs no packages.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /api/together/live?station=<id>&name=<name>` | Joins: an event stream of `hello`, `presence`, `flag`, `confirmed` and `labels` events |
+| `GET /api/together/state?station=<id>` | Who is on each station, the logbook and the label count, for the page before you join |
+| `GET /api/together/labels?since=<id>` | Shared labels newer than `id`, 300 at a time |
+| `POST /api/together/flag` | `{sid, token, species, reading}`: "I hear a whale!" |
+| `POST /api/together/label` | `{sid, token, cls, feat}`: one listening-room answer |
+| `POST /api/together/beat`, `/leave`, `/rename`, `/move` | Heartbeat, leave, new name, change station |
+
+Every POST must carry the session id and token from `hello`. The server checks every input:
+JSON bodies of at most 2 KB (24 KB for a label), a species of orca, humpback, right whale or
+none, a class from the detector's five, exactly 432 finite feature values, and a reading of
+whole numbers. It allows one flag every 4 seconds and 6 a minute per listener, 30 labels a
+minute and 150 per visit per listener, 40 listeners per address (a classroom behind one school network) and 300 in all, and it keeps
+the newest 2,000 labels and 500 logbook entries. The page posts a heartbeat every 15 seconds
+and the server drops anyone silent for 45 seconds, as well as anyone whose connection closes.
+Everything shown is escaped.
+
+### Limits
+
+- **A confirmation means two listeners agreed, not that a whale was there.** Nobody checks
+  the logbook. Boats, waves and the hydrophone itself can sound like calls, and one person
+  can open two windows and confirm their own flag.
+- **Shared labels are trusted.** The server checks their shape and rate, not whether they are
+  right, so wrong or deliberately misleading answers reach everyone's detector. The
+  listening room's accuracy chart, measured on held-out synthetic clips, would show the
+  damage.
+- **One server, in memory.** Presence and unconfirmed flags reset when the server restarts;
+  open pages reconnect by themselves. The logbook and labels are kept.
+- **Close, not in step.** Each page fetches the newest stream segment itself, so listeners hear
+  the same sound within a few seconds of each other.
+- **No HTTPS or accounts.** For use beyond a demo it should run behind HTTPS. The token only
+  shows that a request comes from the page that holds that connection.
+- Orcasound stations go offline. The panel says so and suggests another station; presence,
+  flags and the logbook keep working.
+
 ## Real whale recordings
 
 The listening room has four real hydrophone recordings built in (`public/recordings/`):
@@ -135,11 +225,13 @@ Charts other than Helsinki to Tallinn may show few ships, depending on coverage.
 
 ## Files
 
-- `server.js`: serves the page and proxies the ship feed. No dependencies.
+- `server.js`: serves the page, proxies the ship feed and the hydrophones, and runs the
+  "Listen together" room. No dependencies.
 - `public/index.html`: the whole app in one file.
 - `regions.json`: the chart boundaries the server trims ship data to.
 - `tools/evaluate.js` and `EVALUATION.md`: the detector's evaluation and its results.
 - `docs/screenshots/`: screenshots of the app.
+- `data/` (created when the server runs, not in git): the shared logbook and labels.
 
 ## How it was built, and with which AI tools
 
@@ -148,8 +240,8 @@ EurekaHacks Jr, a one-day hackathon on marine animal conservation (commit `50f4b
 
 We built it with **Claude Code**, an AI coding assistant, which wrote most of the code from
 our direction: we chose the problem, the data sources and the science, and tested and
-decided what went in. On 29 November, for the STEM2Connect AI Hackathon, we used Claude Code
-agents to:
+decided what went in. On 29 November, for the STEM2Connect AI Hackathon and the CSC Winter
+Sparkathon, we used Claude Code agents to:
 
 - check the ship and hydrophone feeds against the real services, and stop the hydrophone
   panel from playing old sound from an offline station as if it were live;
@@ -158,7 +250,11 @@ agents to:
   the radio hint during the guided demo, a caption that vanished too fast, the empty Rush
   hour board, an unclear audio error, a recording-length caption, and contrast and
   accessibility problems;
-- take the screenshots above.
+- take the screenshots above;
+- build "Listen together" from our design: the shared room, flags confirmed by two
+  listeners, the logbook and shared training labels. We chose to have no accounts and no
+  free text, because the people listening may be minors. It was tested with three browsers
+  at once.
 
 The detector itself is the AI inside the project, described above.
 
