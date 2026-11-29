@@ -25,7 +25,7 @@ if (typeof fetch !== 'function') { console.error('This needs Node.js 18 or newer
 async function getJson(url) {
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
   try {
-    const r = await fetch(url, { headers: HEADERS, signal: ctl.signal });
+    const r = await fetch(url, { headers: HEADERS, signal: ctl.signal }).catch(e => { throw e.name !== 'AbortError' && e.cause ? new Error('could not reach ' + new URL(url).host + ' (' + (e.cause.code || e.cause.message) + ')') : e; });
     if (!r.ok) throw new Error('upstream answered HTTP ' + r.status + ' for ' + url.replace(BASE, ''));
     return await r.json();
   } finally { clearTimeout(to); }
@@ -95,7 +95,8 @@ async function shipsFor(key) {
 // ---- live hydrophone proxy ----
 // The stream's address has changed over the years, so several known locations are tried and the one that answers is kept.
 const HYDRO_BASES = process.env.HYDRO_BASE ? [HYDRO] : ['https://s3-us-west-2.amazonaws.com/audio-orcasound-net', 'https://audio-orcasound-net.s3.amazonaws.com', 'https://s3-us-west-2.amazonaws.com/streaming-orcasound-net', 'https://streaming-orcasound-net.s3.amazonaws.com'];
-const hydroLatest = new Map();
+const hydroLatest = new Map(), HYDRO_STALE_MS = 3 * 60 * 1000;
+const offline = msg => { const e = new Error(msg + '; this station may be offline, try another one'); e.status = 503; return e; };
 async function hydroGet(url) {
   const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
   try { const r = await fetch(url, { signal: ctl.signal }); if (DEBUG) console.log('[debug] hydrophone', r.status, url); return r; } finally { clearTimeout(to); }
@@ -120,7 +121,10 @@ async function hydroFolder(node) {
 async function hydroFile(node, file) {
   if (!HYDRO_NODES[node] || !/^(live\.m3u8|live[0-9]+\.ts)$/.test(file)) { const e = new Error('unknown hydrophone file'); e.status = 404; throw e; }
   const f = await hydroFolder(node), r = await hydroGet(`${f.base}/${node}/hls/${f.ts}/${file}`);
-  if (!r.ok) { hydroLatest.delete(node); throw new Error(`hydrophone stream answered HTTP ${r.status} for ${file}`); }
+  if (!r.ok) { hydroLatest.delete(node); if (r.status === 404 && file === 'live.m3u8') throw offline(`${HYDRO_NODES[node]} is not streaming right now`); throw new Error(`hydrophone stream answered HTTP ${r.status} for ${file}`); }
+  // A station that has stopped leaves its last playlist behind; never pass hours-old sound off as live
+  const changed = Date.parse(r.headers.get('last-modified') || ''), served = Date.parse(r.headers.get('date') || '') || Date.now(); // S3's own clock, so a wrong local clock cannot matter
+  if (file === 'live.m3u8' && changed && served - changed > HYDRO_STALE_MS) { hydroLatest.delete(node); throw offline(`${HYDRO_NODES[node]} has sent no sound since ${new Date(changed).toISOString().slice(11, 16)} UTC`); }
   return { type: file.endsWith('.ts') ? 'video/mp2t' : 'application/vnd.apple.mpegurl', body: Buffer.from(await r.arrayBuffer()) };
 }
 
